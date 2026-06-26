@@ -1,0 +1,35 @@
+# mydevops.yml — express-api
+# Généré par mydevops init — conserve ce fichier hors du repo du projet.
+
+project: express-api
+stack: node
+
+repo:
+  url: .
+  branch: main
+
+server:
+  host: 136.112.140.230
+  user: awademeronaldoo
+  ssh_key: ~/.ssh/mydevops_gcp
+
+runtime:
+  process_manager: rsync
+  deploy_dir: /opt/express-api
+  db_driver: "pgsql"
+  port: 3005
+  env:
+    DB_URL: postgresql://express_api:W780CKT9bI6DTKTeQVmEDzft@127.0.0.1:5432/express_api
+    DB_NAME: express_api
+    DB_USER: express_api
+    DB_PASSWORD: W780CKT9bI6DTKTeQVmEDzft
+    DB_HOST: 127.0.0.1
+    DB_PORT: '5432'
+    NODE_ENV: production
+  post_deploy:
+  - npm install
+  restart_cmd: sudo systemctl restart express-api
+
+proxy:
+  domain: express.mydevops.store
+  ssl: true

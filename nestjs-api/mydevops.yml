@@ -1,0 +1,32 @@
+# mydevops.yml — nestjs-api
+# Généré par mydevops init — conserve ce fichier hors du repo du projet.
+
+project: nestjs-api
+stack: nestjs
+
+repo:
+  url: .
+  branch: main
+
+server:
+  host: 20.86.137.21
+  user: azureuser
+  ssh_key: ~/.ssh/id_ed25519
+
+runtime:
+  process_manager: pm2
+  pm2_name: nestjs-api
+  start_file: dist/main.js
+  build_cmd: "npm ci && npm run build"
+  deploy_dir: /opt/nestjs-api
+  db_driver: pgsql
+  port: 3002
+  env:
+    NODE_ENV: production
+    PORT: '3002'
+  # post_deploy:
+  #   - npm run migrate  # remplace par: node dist/migrate.js ou npx typeorm migration:run -d dist/data-source.js
+
+proxy:
+  domain: nest.mydevops.store
+  ssl: true

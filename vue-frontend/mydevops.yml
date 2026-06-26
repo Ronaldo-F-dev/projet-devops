@@ -1,0 +1,28 @@
+# mydevops.yml — vue-frontend
+# Généré par mydevops init — conserve ce fichier hors du repo du projet.
+
+project: vue-frontend
+stack: vue
+
+repo:
+  url: .
+  branch: main
+
+server:
+  host: 13.62.19.142
+  user: ubuntu
+  ssh_key: ~/.ssh/id_ed25519
+
+runtime:
+  process_manager: rsync
+  deploy_dir: /opt/vue-frontend
+  db_driver: "mysql"
+  port: 4001
+  env:
+    VITE_API_BASE_URL: https://express.mydevops.store
+    NODE_ENV: production
+  post_deploy: []
+
+proxy:
+  domain: vue.mydevops.store
+  ssl: true

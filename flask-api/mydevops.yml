@@ -1,0 +1,28 @@
+# mydevops.yml — flask-api
+# Généré par mydevops init — conserve ce fichier hors du repo du projet.
+
+project: flask-api
+stack: python
+
+repo:
+  url: .
+  branch: main
+
+server:
+  host: 13.62.19.142
+  user: ubuntu
+  ssh_key: ~/.ssh/id_ed25519
+
+runtime:
+  process_manager: rsync
+  deploy_dir: /opt/flask-api
+  port: 8001
+  env:
+    ENVIRONMENT: production
+  post_deploy:
+    - python3 -m venv venv
+    - venv/bin/pip install -r requirements.txt -q
+
+proxy:
+  domain: flask.mydevops.store
+  ssl: true

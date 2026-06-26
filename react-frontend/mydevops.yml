@@ -1,0 +1,29 @@
+# mydevops.yml — react-frontend
+# Généré par mydevops init — conserve ce fichier hors du repo du projet.
+
+project: react-frontend
+stack: react
+
+repo:
+  url: .
+  branch: main
+
+server:
+  host: 136.112.140.230
+  user: awademeronaldoo
+  ssh_key: ~/.ssh/mydevops_gcp
+
+runtime:
+  process_manager: rsync
+  deploy_dir: /opt/react-frontend
+  db_driver: "mysql"
+  port: 4001
+  env:
+    VITE_API_BASE_URL: https://flask.mydevops.store/api
+    NODE_ENV: production
+  post_deploy:
+    []
+
+proxy:
+  domain: react.mydevops.store
+  ssl: true

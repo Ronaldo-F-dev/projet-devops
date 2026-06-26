@@ -1,0 +1,31 @@
+# mydevops.yml — nextjs-frontend
+# Généré par mydevops init — conserve ce fichier hors du repo du projet.
+
+project: nextjs-frontend
+stack: nextjs
+
+repo:
+  url: .
+  branch: main
+
+server:
+  host: 20.86.137.21
+  user: azureuser
+  ssh_key: ~/.ssh/id_ed25519
+
+runtime:
+  process_manager: pm2
+  pm2_name: nextjs-frontend
+  start_file: .next/standalone/server.js
+  build_cmd: "npm ci && npm run build"
+  deploy_dir: /opt/nextjs-frontend
+  port: 5000
+  env:
+    NEXT_PUBLIC_API_BASE_URL: https://nest.mydevops.store
+    NODE_ENV: production
+  post_deploy:
+    []
+
+proxy:
+  domain: next.mydevops.store
+  ssl: true
